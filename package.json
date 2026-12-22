@@ -1,0 +1,9 @@
+{
+  "name": "ergo-fleet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "에르고시스템 차량 정비·소모품 이력",
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "dependencies": { "pg": "8.23.1" }
+}

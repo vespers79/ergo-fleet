@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>차량 정비이력 - 에르고시스템</title>
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<noscript><p id="noscript">이 사이트를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+<main class="w">
+<p id="boot" role="status" style="padding:40px 0">불러오는 중</p>
+<form id="login" hidden>
+  <div><p class="sub">에르고시스템</p><h1>차량 정비·소모품 이력</h1></div>
+  <div><label for="pass">비밀번호</label><input id="pass" type="password" autocomplete="current-password"></div>
+  <p id="lmsg" class="hot" role="alert"></p>
+  <button class="go">들어가기</button>
+</form>
+<div id="app" hidden>
+<header><div><p class="sub">에르고시스템</p><h1>차량 정비·소모품 이력</h1></div><div><span id="role" class="sub"></span> <button id="out">나가기</button></div></header>
+<div id="cars"></div>
+<section id="todobox"><h2 style="margin-bottom:10px">챙길 일</h2><ul id="todo"></ul></section>
+<div class="cols">
+<section><h2 id="sth"></h2>
+  <form class="odo" id="of" autocomplete="off"><label for="cur">현재 계기판(km)</label><input id="cur" class="num" inputmode="numeric" placeholder="아직 입력 전"><button>변경</button></form><p id="omsg" class="hot" role="alert"></p>
+  <div id="due"></div>
+  <ul id="items"></ul>
+</section>
+<form id="ef" autocomplete="off" novalidate>
+  <h2 id="eft"></h2>
+  <fieldset><legend>교체·정비 항목 (여러 개 선택)</legend><div id="chips"></div></fieldset>
+  <div class="two"><div><label for="date">정비일자</label><input id="date" type="date"></div><div><label for="km">계기판(km)</label><input id="km" class="num" inputmode="numeric"></div></div>
+  <p id="warn" class="sub" role="status"></p>
+  <div class="two"><div><label for="cost">비용(원)</label><input id="cost" class="num" inputmode="numeric" placeholder="0"></div><div><label for="who">작성자</label><input id="who" maxlength="20" placeholder="이름"></div></div>
+  <div><label for="shop">정비소</label><input id="shop" maxlength="40" placeholder="예: 정비소 이름"></div>
+  <div><label for="memo">내용·특이사항 (선택)</label><input id="memo" maxlength="200" placeholder="예: 앞타이어 2개 교체"></div>
+  <p id="msg" class="hot" role="alert"></p>
+  <div class="acts"><button class="go" id="save"></button><button type="button" id="cancel" hidden>수정 취소</button></div>
+</form>
+</div>
+<section id="hist"><h2>정비 이력</h2>
+  <div class="fil"><div><label for="fc">차량</label><select id="fc"></select></div><div><label for="fi">항목</label><select id="fi"></select></div><div><label for="fy">연도</label><select id="fy"></select></div><button class="go" id="dl">엑셀용 파일 받기</button></div>
+  <p id="sum"></p>
+  <table><thead><tr><th>일자</th><th>차량</th><th>항목</th><th class="n">계기판(km)</th><th class="n">비용(원)</th><th>정비소 / 내용</th><th>작성자</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <button id="more" hidden>이력 더 보기</button>
+</section>
+<section id="manage" hidden><h2>관리자 설정</h2>
+  <details id="dcar"><summary id="mct"></summary><form class="mf" id="cf" autocomplete="off">
+    <div><label for="cplate">차량번호</label><input id="cplate" maxlength="20"></div>
+    <div><label for="csite">소속</label><input id="csite" maxlength="30" list="sites"><datalist id="sites"></datalist></div>
+    <div><label for="cmodel">차종</label><input id="cmodel" maxlength="30"></div>
+    <div><label for="cfuel">연료</label><select id="cfuel"></select></div>
+    <div><label for="cinspect">자동차 검사 만기일</label><input id="cinspect" type="date"></div>
+    <div><label for="cinsure">보험 만기일</label><input id="cinsure" type="date"></div>
+    <label class="chk full"><input type="checkbox" id="cactive">운행 중 (끄면 이력은 남고 차량 목록에서 빠집니다)</label>
+    <p class="hot full" id="cmsg" role="alert"></p>
+    <div class="row full"><button class="go" id="csave">차량 정보 저장</button><button type="button" id="cnew">새 차량 등록</button><button type="button" id="cback" hidden>등록 취소</button></div>
+  </form></details>
+  <details><summary id="cyt"></summary><p class="sub">처음 값은 예시입니다. 차량 설명서나 정비소 안내에 맞춰 바꾸세요. 거리와 개월 중 먼저 오는 쪽으로 알리고, 비워 두면 알리지 않습니다.</p>
+    <form id="cyf" autocomplete="off"><div class="cy" id="cy" style="max-width:520px;margin:12px 0"></div><p class="hot" id="cymsg" role="alert"></p><div class="mf"><div class="row full"><button class="go" value="one">이 차량에만 적용</button><button value="all">모든 차량에 적용</button></div></div></form></details>
+  <details><summary>계기판 한꺼번에 넣기</summary><form id="bf"><p class="sub" style="margin-bottom:10px">엑셀에서 차량번호와 누적 주행거리 두 칸을 복사해 붙여 넣으세요. 한 줄에 한 대입니다.</p><label for="bulk">차량번호와 주행거리</label><textarea id="bulk" placeholder="82서 9726    123,456"></textarea><p class="hot" id="bmsg" role="alert"></p><button class="go" style="margin:12px 0 24px">계기판 저장</button></form></details>
+  <details id="doff"><summary>운행 종료 차량</summary><div id="off" style="padding-bottom:20px"></div></details>
+</section>
+</div>
+</main>
+<div id="toast" role="status" hidden><span></span><button>되돌리기</button></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
